@@ -5,7 +5,13 @@
 
 import '@/global.css';
 
-import { Platform } from 'react-native';
+import { DynamicColorIOS, Platform, type ColorValue } from 'react-native';
+
+/** App accent — a radio-dial magenta that pops against liquid glass. */
+export const Accent: ColorValue =
+  process.env.EXPO_OS === 'ios'
+    ? DynamicColorIOS({ light: '#E6005C', dark: '#FF3D81' })
+    : '#FF3D81';
 
 export const Colors = {
   light: {

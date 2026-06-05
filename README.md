@@ -1,71 +1,45 @@
-# Welcome to your Expo app 👋
+# 📻 Radio Wave
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A music/radio-station demo app built to show off the new **iOS-only liquid glass navigation** APIs in Expo Router (SDK 55+). Made for a YouTube feature walkthrough.
 
-## Get started
+> iOS 26 + Expo SDK 56. Best viewed on an iOS 26 simulator/device (iPhone 17 Pro etc.) where the liquid glass effects are native.
 
-To start the app, in your terminal run:
+## Featured APIs
 
-```bash
-npm run start
+| API | Where it's used |
+| --- | --- |
+| **`Stack.Toolbar`** (header buttons + menus) | `src/app/(index,browse,search)/index.tsx` (sort menu + favorites), `browse.tsx` (layout menu), `station/[id].tsx` (share + overflow menu) |
+| **`Link.AppleZoom` / `Link.AppleZoomTarget`** | Station cards (`src/components/station-card.tsx`) zoom into the detail banner (`station/[id].tsx`) |
+| **`NativeTabs.BottomAccessory`** | Persistent now-playing mini player (`src/components/player/mini-player.tsx`), adapts between `regular` and `inline` via `usePlacement()` |
+| **`NativeTabs` liquid glass tab bar** | `src/app/_layout.tsx` with `minimizeBehavior="onScrollDown"` and a `role="search"` tab |
+
+## Structure
+
+```
+src/
+  app/
+    _layout.tsx                      # NativeTabs + BottomAccessory (mini player) + PlayerProvider
+    (index,browse,search)/           # one shared Stack, instantiated per tab segment
+      _layout.tsx                    # Stack config (transparent large-title headers)
+      index.tsx                      # Stations — featured hero + list (zoom cards), header toolbar
+      browse.tsx                     # Browse — genre shelves, toolbar layout menu
+      search.tsx                     # Search — role="search" tab, genre chips + results
+      station/[id].tsx               # Station detail — AppleZoomTarget banner + header toolbar
+  components/
+    player/                          # PlayerProvider context + mini-player accessory
+    station-card.tsx                 # zoomable list row + featured hero card
+    station-artwork.tsx              # CSS-gradient artwork tile with SF Symbol
+  data/stations.ts                   # mock radio stations
 ```
 
-In the output, you'll find options to open the app in:
+All station data is mocked in `src/data/stations.ts`.
 
-- [a development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [an Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [an iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Workflows
-
-This project is configured to use [EAS Workflows](https://docs.expo.dev/eas/workflows/get-started/) to automate some development and release processes. These commands are set up in [`package.json`](./package.json) and can be run using NPM scripts in your terminal.
-
-### Previews
-
-Run `npm run draft` to [publish a preview update](https://docs.expo.dev/eas/workflows/examples/publish-preview-update/) of your project, which can be viewed in Expo Go or in a development build.
-
-### Development Builds
-
-Run `npm run development-builds` to [create a development build](https://docs.expo.dev/eas/workflows/examples/create-development-builds/). Note - you'll need to follow the [Prerequisites](https://docs.expo.dev/eas/workflows/examples/create-development-builds/#prerequisites) to ensure you have the correct emulator setup on your machine.
-
-### Production Deployments
-
-Run `npm run deploy` to [deploy to production](https://docs.expo.dev/eas/workflows/examples/deploy-to-production/). Note - you'll need to follow the [Prerequisites](https://docs.expo.dev/eas/workflows/examples/deploy-to-production/#prerequisites) to ensure you're set up to submit to the Apple and Google stores.
-
-## Hosting
-
-Expo offers hosting for websites and API functions via EAS Hosting. See the [Getting Started](https://docs.expo.dev/eas/hosting/get-started/) guide to learn more.
-
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npx expo start --ios     # opens in Expo Go on an iOS simulator
+# or, for a full native build:
+npx expo run:ios
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Tap a station to see the **Apple zoom transition**, hit play to light up the **mini-player accessory**, and use the **header toolbars / menus** on each tab.
